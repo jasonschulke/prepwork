@@ -305,3 +305,28 @@ collections:
             widget: string
             hint: The FormSubmit address the contact form posts to.
           - { name: contact_form_subject, label: Contact email subject, widget: string }
+
+  - name: pages
+    label: Pages
+    description: Pages other than the home page. The home page lives at prepwork.co/ and its copy is under Home page.
+    format: frontmatter
+    editor: { preview: false }
+    files:
+      - name: invoice_generator
+        label: Invoice generator
+        file: invoice-generator/index.html
+        fields:
+          - { name: layout, widget: hidden, default: invoice-generator }
+          - { name: title, label: Browser tab title, widget: string, hint: '" - Prep Work" is added after it.' }
+          - { name: heading, label: Heading, widget: string }
+          - name: permalink
+            label: Page address
+            widget: string
+            pattern: ['^/[a-z0-9/-]*/$', 'Start and end with a slash, and use lowercase letters, numbers and dashes, such as /invoices/']
+            hint: The part after prepwork.co, such as /invoice-generator/. If you change it, add the old address below so existing links keep working.
+          - name: redirect_from
+            label: Old addresses
+            widget: list
+            required: false
+            field: { name: path, label: Address, widget: string, pattern: ['^/', 'Start with a slash'] }
+            hint: Each address here forwards to the page's current address.
