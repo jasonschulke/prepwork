@@ -9,3 +9,8 @@ node_modules/
 
 # macOS system files
 .DS_Store
+
+# Jekyll build output (GitHub Pages builds its own copy)
+_site/
+.jekyll-cache/
+.jekyll-metadata

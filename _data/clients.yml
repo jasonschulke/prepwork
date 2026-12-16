@@ -1,0 +1,16 @@
+# Client logos in the "You're In Good Company" carousel, in display order.
+items:
+  - name: "Levi's"
+    logo: /assets/levis.png
+  - name: "Kodif"
+    logo: /assets/logo_kodif.png
+  - name: "AARP"
+    logo: /assets/aarp.png
+  - name: "Center Stage Floors"
+    logo: /assets/logo_csf.jpg
+  - name: "Return Window"
+    logo: /assets/logo_return_window.png
+  - name: "Backstage"
+    logo: /assets/backstage.png
+  - name: "Moove"
+    logo: /assets/moove.png

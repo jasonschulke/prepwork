@@ -1,0 +1,240 @@
+# Sveltia CMS settings for prepwork.co. Docs: https://sveltiacms.app/docs
+# Sign in at https://prepwork.co/admin/ with "Sign In with Token" (a GitHub personal access token),
+# or use "Work with Local Repository" in Chrome or Edge on a local clone.
+backend:
+  name: github
+  repo: jasonschulke/prepwork
+  branch: main
+
+site_url: https://prepwork.co
+display_url: https://prepwork.co
+logo_url: /assets/Favicon.png
+
+# Images uploaded in the CMS are saved to /assets and appear on the site as /assets/<file>.
+media_folder: assets
+public_folder: /assets
+
+# The site is plain HTML built by Jekyll, so the CMS cannot draw a live preview.
+editor:
+  preview: false
+
+collections:
+  - name: case_studies
+    label: Case studies
+    label_singular: Case study
+    description: Projects shown in the Case Studies section. Each one opens in a side panel.
+    folder: _case_studies
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{order}}. {{title}}{{published | ternary('', ' (hidden)')}}"
+    sortable_fields: [order, title]
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: category
+        label: Category
+        widget: string
+        required: false
+        hint: Small red label above the title, such as "App Development". Not shown for the featured project.
+      - name: featured
+        label: Featured
+        widget: boolean
+        default: false
+        hint: The first featured project gets the large card at the top of the section.
+      - name: published
+        label: Show on site
+        widget: boolean
+        default: true
+      - name: order
+        label: Order
+        widget: number
+        value_type: int
+        default: 99
+        hint: Lower numbers come first.
+      - name: summary
+        label: Card summary
+        widget: text
+        hint: One or two sentences shown on the card.
+      - { name: image, label: Image, widget: image }
+      - name: image_alt
+        label: Image description
+        widget: string
+        required: false
+        hint: Describe the image for screen readers. Leave blank for decorative stock photos.
+      - { name: challenge, label: The Challenge, widget: text }
+      - { name: solution_intro, label: The Solution (intro), widget: text }
+      - name: solution_points
+        label: The Solution (bullet points)
+        widget: list
+        required: false
+        field: { name: point, label: Point, widget: string }
+      - name: impact
+        label: The Impact
+        widget: list
+        required: false
+        summary: "{{headline}} {{detail}}"
+        fields:
+          - { name: headline, label: Headline (bold), widget: string }
+          - { name: detail, label: Detail, widget: string, required: false }
+      - name: cta_label
+        label: Button label
+        widget: string
+        required: false
+        hint: Optional button at the bottom of the panel, such as "Try the tool".
+      - name: cta_url
+        label: Button link
+        widget: string
+        required: false
+
+  - name: site
+    label: Home page
+    description: Copy, logos, platforms and testimonials on the home page.
+    editor: { preview: false }
+    files:
+      - name: home
+        label: Section copy
+        file: _data/home.yml
+        fields:
+          - name: hero
+            label: Hero
+            widget: object
+            fields:
+              - { name: headline, label: Headline, widget: string }
+              - { name: subheadline, label: Subheadline, widget: string }
+              - { name: primary_cta, label: Main button, widget: string }
+              - { name: secondary_cta, label: Second link, widget: string }
+          - { name: nav_cta, label: Top menu button, widget: string }
+          - name: clients
+            label: Client logos section
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: note, label: Note under the logos, widget: string }
+              - { name: note_link, label: Note link text, widget: string }
+          - name: case_studies
+            label: Case studies section
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: text }
+          - name: platforms
+            label: Platforms section
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: text }
+          - name: testimonials
+            label: Testimonials section
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+          - name: contact
+            label: Contact section
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: string }
+              - { name: message_label, label: Message box label, widget: string }
+              - { name: submit_label, label: Submit button, widget: string }
+
+      - name: services
+        label: Services
+        file: _data/services.yml
+        fields:
+          - name: items
+            label: Services
+            label_singular: Service
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: description, label: Description, widget: text }
+              - name: icon
+                label: Icon
+                widget: select
+                options:
+                  - { label: People, value: people }
+                  - { label: Chat bubbles, value: chat }
+                  - { label: Gear, value: gear }
+                  - { label: Grid of squares, value: grid }
+                  - { label: Code terminal, value: terminal }
+                  - { label: Sparkles, value: sparkles }
+
+      - name: clients
+        label: Client logos
+        file: _data/clients.yml
+        fields:
+          - name: items
+            label: Clients
+            label_singular: Client
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - name: logo
+                label: Logo
+                widget: image
+                hint: Shown at up to 112 by 48 pixels. Upload around 336 pixels wide or smaller.
+
+      - name: platforms
+        label: Platforms
+        file: _data/platforms.yml
+        fields:
+          - name: items
+            label: Platforms
+            label_singular: Platform
+            widget: list
+            summary: "{{name}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: description, label: Description, widget: string }
+              - name: tags
+                label: Tags
+                widget: select
+                multiple: true
+                options:
+                  - { label: No Code, value: no-code }
+                  - { label: Automations, value: automations }
+                  - { label: App Development, value: app-development }
+                  - { label: Documentation, value: documentation }
+                  - { label: LMS, value: lms }
+                  - { label: AI, value: ai }
+                  - { label: Analytics, value: analytics }
+
+      - name: testimonials
+        label: Testimonials
+        file: _data/testimonials.yml
+        fields:
+          - name: items
+            label: Testimonials
+            label_singular: Testimonial
+            widget: list
+            summary: "{{name}}, {{role}}"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: role, label: Role and company, widget: string, hint: 'For example "VP of Solutions @ Kodif"' }
+              - { name: photo, label: Photo, widget: image, required: false, hint: Square, around 192 pixels. }
+              - { name: quote, label: Quote, widget: text, hint: Leave out the quotation marks; the site adds them. }
+
+      - name: settings
+        label: Site settings
+        file: _data/settings.yml
+        fields:
+          - { name: page_title, label: Browser tab and search result title, widget: string }
+          - { name: description, label: Search and link preview description, widget: text }
+          - { name: keywords, label: Keywords, widget: string, required: false }
+          - name: share_image
+            label: Link preview image
+            widget: image
+            hint: 1200 by 630 pixels. Shown when the site is shared on LinkedIn, Slack, iMessage and so on.
+          - { name: share_image_alt, label: Link preview image description, widget: string }
+          - { name: linkedin_url, label: LinkedIn link, widget: string }
+          - { name: substack_url, label: Substack link, widget: string, required: false, hint: Leave blank to hide the Substack links. }
+          - name: contact_form_action
+            label: Contact form address
+            widget: string
+            hint: The FormSubmit address the contact form posts to.
+          - { name: contact_form_subject, label: Contact email subject, widget: string }

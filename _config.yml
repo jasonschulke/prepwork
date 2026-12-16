@@ -1,0 +1,26 @@
+# GitHub Pages builds this site with Jekyll whenever main changes.
+# Copy lives in _data/*.yml and _case_studies/*.md; edit it at /admin (Sveltia CMS).
+title: Prep Work
+url: https://prepwork.co
+baseurl: ""
+
+collections:
+  case_studies:
+    output: false
+
+# Keep source and reference files off the published site.
+exclude:
+  - README.md
+  - package.json
+  - package-lock.json
+  - node_modules
+  - src
+  - contact.json
+  - footers.json
+  - headers.json
+  - heroes.json
+  - logo-clouds.json
+  - testimonials.json
+  - Gemfile
+  - Gemfile.lock
+  - vendor

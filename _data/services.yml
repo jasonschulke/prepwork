@@ -1,0 +1,20 @@
+# Services grid under the hero. Icon names are defined in _includes/service-icon.html.
+items:
+  - title: "Fractional Leadership"
+    description: "Strategic guidance and hands-on leadership for growing teams."
+    icon: people
+  - title: "CX Strategy"
+    description: "Design smart, human-first customer experience and product education strategies."
+    icon: chat
+  - title: "Business Automation"
+    description: "Streamline workflows and systems so your team moves faster with less effort."
+    icon: gear
+  - title: "Operations and Systems"
+    description: "Build the operational foundation that scales with your business."
+    icon: grid
+  - title: "App Development"
+    description: "Custom web apps and bespoke internal tools tailored to your unique needs."
+    icon: terminal
+  - title: "AI & Integrations"
+    description: "Connect your tools and leverage AI to work smarter, not harder."
+    icon: sparkles

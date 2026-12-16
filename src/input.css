@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+/* The Tailwind Plus reference snippets are not part of the site; scanning them added ~100KB of unused CSS. */
+@source not "../contact.json";
+@source not "../footers.json";
+@source not "../headers.json";
+@source not "../heroes.json";
+@source not "../logo-clouds.json";
+@source not "../testimonials.json";
+@source not "../_site";
+@source not "../admin";
+
 @theme {
   --font-sans: InterVariable, sans-serif;
   --font-sans--font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';

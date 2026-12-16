@@ -1,0 +1,29 @@
+# Tag names and colors for the platforms table. Not edited in the CMS, because the colors are tied to the site's styles.
+- key: no-code
+  label: "No Code"
+  classes: "bg-green-50 text-green-700 ring-green-600/20"
+  hover: "hover:bg-green-100"
+- key: automations
+  label: "Automations"
+  classes: "bg-purple-50 text-purple-700 ring-purple-600/20"
+  hover: "hover:bg-purple-100"
+- key: app-development
+  label: "App Development"
+  classes: "bg-blue-50 text-blue-700 ring-blue-600/20"
+  hover: "hover:bg-blue-100"
+- key: documentation
+  label: "Documentation"
+  classes: "bg-yellow-50 text-yellow-700 ring-yellow-600/20"
+  hover: "hover:bg-yellow-100"
+- key: lms
+  label: "LMS"
+  classes: "bg-red-50 text-red-700 ring-red-600/20"
+  hover: "hover:bg-red-100"
+- key: ai
+  label: "AI"
+  classes: "bg-orange-50 text-orange-700 ring-orange-600/20"
+  hover: "hover:bg-orange-100"
+- key: analytics
+  label: "Analytics"
+  classes: "bg-pink-50 text-pink-700 ring-pink-600/20"
+  hover: "hover:bg-pink-100"

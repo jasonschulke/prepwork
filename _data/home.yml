@@ -1,0 +1,24 @@
+# Headings and copy for each section of the home page.
+hero:
+  headline: "Building scalable systems, happy customers"
+  subheadline: "A boutique consultancy based in Austin, TX"
+  primary_cta: "Get in Touch"
+  secondary_cta: "See our work"
+nav_cta: "Let's Connect"
+clients:
+  heading: "You're In Good Company"
+  note: "A few of the organizations we've worked with."
+  note_link: "Read our case studies"
+case_studies:
+  heading: "Case Studies"
+  intro: "A look at some recent projects and the impact we've made."
+platforms:
+  heading: "Platforms we typically work with"
+  intro: "We build on virtually any platform, but these are some of the most common ones we're familiar with."
+testimonials:
+  heading: "Our Happy Customers"
+contact:
+  heading: "Get in Touch"
+  intro: "Ready to build something great? Let's talk."
+  message_label: "How can we help?"
+  submit_label: "Submit"
