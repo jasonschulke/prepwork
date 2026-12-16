@@ -4,6 +4,12 @@ title: Prep Work
 url: https://prepwork.co
 baseurl: ""
 
+# Lets a page list old addresses (redirect_from) that forward to its current one. Supported by GitHub Pages.
+plugins:
+  - jekyll-redirect-from
+redirect_from:
+  json: false
+
 collections:
   case_studies:
     output: false

@@ -45,7 +45,11 @@ Case studies are sorted on the site by their **Order** number. In the CMS list y
 
 Platform tags are edited under **Home page > Platform tags**. Each tag has a label, a key that platforms point to (leave it alone once it's in use) and a color. The colors in the CMS list are all prebuilt into `dist/output.css` (see the `@source inline` line in `src/input.css`), so any of them works without a rebuild.
 
-The invoice generator at `/invoice-generator/` is a working tool rather than a content page, so it stays as code.
+The invoice generator's tab title, heading and address are edited under **Pages > Invoice generator**. The tool itself is code in `_layouts/invoice-generator.html`.
+
+### Renaming a page address
+
+Change **Page address** and add the old one under **Old addresses**. The `jekyll-redirect-from` plugin (supported by GitHub Pages) then builds a small page at the old address that forwards to the new one. The home page always lives at `/`.
 
 ## Development
 
@@ -77,7 +81,8 @@ npm run watch
 The page is now built by Jekyll, so a plain file server shows the template instead of the content. With Ruby installed:
 
 ```bash
-gem install jekyll -v 3.10.0 kramdown-parser-gfm webrick
+gem install jekyll -v 3.10.0
+gem install kramdown-parser-gfm webrick jekyll-redirect-from
 jekyll serve
 ```
 
@@ -92,6 +97,7 @@ The site automatically deploys to GitHub Pages when changes are pushed to the `m
 ```
 ├── index.html          # Page template (Jekyll + Liquid)
 ├── _config.yml         # Jekyll settings
+├── _layouts/           # The invoice generator tool
 ├── _case_studies/      # One Markdown file per case study
 ├── _data/              # Home page copy, services, logos, platforms, testimonials
 ├── _includes/          # Icon snippets
