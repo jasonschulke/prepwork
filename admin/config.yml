@@ -30,8 +30,18 @@ collections:
     delete: true
     slug: "{{slug}}"
     identifier_field: title
-    summary: "{{order}}. {{title}}{{published | ternary('', ' (hidden)')}}"
-    sortable_fields: [order, title]
+    summary: "{{order}}. {{title}} ({{date}}){{published | ternary('', ', hidden')}}"
+    # commit_date sorts by when each case study was last changed, read from GitHub. No field needed.
+    sortable_fields:
+      fields: [order, title, date, category, commit_date]
+      default: { field: order, direction: ascending }
+    view_filters:
+      - { name: shown, label: Shown on site, field: published, pattern: true }
+      - { name: hidden, label: Hidden, field: published, pattern: false }
+      - { name: featured, label: Featured, field: featured, pattern: true }
+    view_groups:
+      - { name: year, label: Year published, field: date, pattern: '\d{4}' }
+      - { name: category, label: Category, field: category }
     fields:
       - { name: title, label: Title, widget: string }
       - name: category
@@ -54,6 +64,13 @@ collections:
         value_type: int
         default: 99
         hint: Lower numbers come first.
+      - name: date
+        label: Published
+        widget: datetime
+        format: YYYY-MM-DD
+        time_format: false
+        default: "{{now}}"
+        hint: When the case study first went on the site. Not shown on the site.
       - name: summary
         label: Card summary
         widget: text

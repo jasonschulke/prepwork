@@ -4,6 +4,7 @@ category: Tool Development
 featured: false
 published: true
 order: 8
+date: 2026-02-05
 summary: Built a cost-comparison tool to help businesses understand the true cost differences between automation platforms.
 image: https://substackcdn.com/image/fetch/f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F1c36fba0-fc2a-410b-a9d7-cc5bc7bbead1_1536x1024.png
 image_alt: ''

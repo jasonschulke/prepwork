@@ -4,6 +4,7 @@ category: App Development
 featured: false
 published: true
 order: 7
+date: 2026-01-26
 summary: Built a tool for intelligently monitoring purchases and tracking returns across e-commerce platforms.
 image: https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&auto=format&fit=crop&q=60
 image_alt: ''
