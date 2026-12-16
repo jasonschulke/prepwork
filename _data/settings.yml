@@ -1,0 +1,10 @@
+# Site-wide settings: search engines, link previews, social links and the contact form.
+page_title: "Prep Work - Building scalable systems, happy customers"
+description: "A boutique consultancy based in Austin, TX specializing in fractional leadership, CX strategy, business automation, and operations."
+keywords: "fractional leadership, CX strategy, customer experience, business automation, operations consulting, Austin TX, consultancy, AI integration, app development"
+share_image: /assets/og-image.png
+share_image_alt: "Prep Work: Building scalable systems, happy customers"
+linkedin_url: https://www.linkedin.com/company/prep-work
+substack_url: https://producteducation.substack.com/
+contact_form_action: https://formsubmit.co/jasonschulke@gmail.com
+contact_form_subject: New contact from Prep Work website

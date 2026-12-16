@@ -1,0 +1,88 @@
+# Platforms table. Tags must match the keys in _data/platform_tags.yml.
+items:
+- name: Airtable
+  description: Flexible database + spreadsheet for organizing anything
+  tags:
+  - no-code
+- name: Make
+  description: Visual automation builder for complex workflows
+  tags:
+  - no-code
+  - automations
+- name: Zapier
+  description: Simple no-code automations connecting everyday apps
+  tags:
+  - no-code
+  - automations
+- name: Val Town
+  description: Write and deploy serverless functions instantly
+  tags:
+  - automations
+- name: Softr
+  description: Build client portals and apps on top of Airtable
+  tags:
+  - app-development
+- name: Webflow
+  description: No-code website builder with full design control
+  tags:
+  - app-development
+- name: Retool
+  description: Build internal tools quickly using data sources
+  tags:
+  - app-development
+- name: Supabase
+  description: Open source Firebase alternative with Postgres database
+  tags:
+  - app-development
+- name: React
+  description: JavaScript library for building user interfaces
+  tags:
+  - app-development
+- name: Netlify
+  description: Platform for deploying and hosting web applications
+  tags:
+  - app-development
+- name: GitHub
+  description: Code hosting and collaboration platform
+  tags:
+  - app-development
+- name: Zendesk
+  description: Scalable support platform for tickets and help centers
+  tags:
+  - documentation
+- name: Intercom
+  description: Customer messaging, support, and automation in one
+  tags:
+  - documentation
+- name: Help Scout
+  description: Email-first helpdesk with a personal support feel
+  tags:
+  - documentation
+- name: Workramp
+  description: Enterprise LMS for training customers and employees
+  tags:
+  - lms
+- name: Thinkific
+  description: Platform for hosting and selling online courses
+  tags:
+  - lms
+- name: Lessonly
+  description: Team training and enablement for support and sales
+  tags:
+  - lms
+- name: Claude (Anthropic)
+  description: Advanced AI assistant for complex reasoning and coding
+  tags:
+  - ai
+- name: ChatGPT (OpenAI)
+  description: Conversational AI for content and automation
+  tags:
+  - ai
+- name: PostHog
+  description: Open source product analytics and session replay
+  tags:
+  - analytics
+- name: Google Analytics
+  description: Web analytics for tracking traffic and user behavior
+  tags:
+  - analytics

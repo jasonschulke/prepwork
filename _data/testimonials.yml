@@ -1,0 +1,10 @@
+# Quotes in the "Our Happy Customers" section. Leave out the quotation marks; the site adds them.
+items:
+  - name: "Craig Stoss"
+    role: "VP of Solutions @ Kodif"
+    photo: /assets/craig_stoss.jpg
+    quote: "Despite our evolving product and often hectic schedules, Jason was flexible, proactive, and collaborative every step of the way. He delivered everything on time, within budget, and with a level of professionalism that made the entire process smooth and productive. Jason was excellent to work with in all aspects of this engagement, and I'd highly recommend him."
+  - name: "Josh Grose"
+    role: "Head of Growth @ Common Room"
+    photo: /assets/josh_grose.jpg
+    quote: "Jason came highly recommended from his work at Airtable, and began to make an impact immediately. Jason is a true owner and creative. He revamped and updated our docs. He built and maintained interactive guides, somehow staying up to date despite constant UI evolutions. Everything Jason delivers is polished and thorough. He works quickly and is resourceful, two valuable characteristics at a startup."

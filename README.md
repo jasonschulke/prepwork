@@ -12,9 +12,37 @@ Prep Work is an Austin, TX-based consultancy specializing in:
 
 ## Tech Stack
 
-- **HTML** - Static site
+- **HTML + Jekyll** - One page, filled in from the content files below when GitHub Pages builds the site
 - **Tailwind CSS v4** - Styling
-- **GitHub Pages** - Hosting
+- **Sveltia CMS** - Editor at `/admin/` for copy, images and case studies
+- **GitHub Pages** - Hosting (deploy from the `main` branch; Pages runs Jekyll on every push)
+
+## Editing content
+
+Everything on the home page lives in plain files:
+
+| What | Where |
+| --- | --- |
+| Case studies (cards and side panels) | `_case_studies/*.md`, one file each |
+| Section headings and intro copy | `_data/home.yml` |
+| Services | `_data/services.yml` |
+| Client logos | `_data/clients.yml` |
+| Platforms | `_data/platforms.yml` |
+| Testimonials | `_data/testimonials.yml` |
+| Page title, link preview, social links, contact form | `_data/settings.yml` |
+| Images | `assets/` |
+
+### Using the CMS
+
+1. Create a fine-grained GitHub personal access token at https://github.com/settings/personal-access-tokens/new with access to only `jasonschulke/prepwork` and the **Contents: Read and write** permission.
+2. Open https://prepwork.co/admin/ and choose **Sign In with Token**, then paste the token.
+3. Edit and save. Each save is a commit to `main`, and GitHub Pages republishes the site a minute or two later.
+
+You can also edit a local clone without a token: open `/admin/` from a local preview in Chrome or Edge and choose **Work with Local Repository**.
+
+Case studies are sorted by their **Order** number. The first one marked **Featured** gets the large card. Untick **Show on site** to hide one without deleting it.
+
+Platform tags and their colors are set in `_data/platform_tags.yml`. New Tailwind classes only take effect after `npm run build`, so stick to the existing tags in the CMS.
 
 ## Development
 
@@ -43,11 +71,14 @@ npm run watch
 
 ### Local preview
 
+The page is now built by Jekyll, so a plain file server shows the template instead of the content. With Ruby installed:
+
 ```bash
-python3 -m http.server 8080
+gem install jekyll -v 3.10.0 kramdown-parser-gfm webrick
+jekyll serve
 ```
 
-Then open http://localhost:8080
+Then open http://localhost:4000
 
 ## Deployment
 
@@ -56,7 +87,12 @@ The site automatically deploys to GitHub Pages when changes are pushed to the `m
 ## Project Structure
 
 ```
-├── index.html          # Main site
+├── index.html          # Page template (Jekyll + Liquid)
+├── _config.yml         # Jekyll settings
+├── _case_studies/      # One Markdown file per case study
+├── _data/              # Home page copy, services, logos, platforms, testimonials
+├── _includes/          # Icon snippets
+├── admin/              # Sveltia CMS (index.html + config.yml)
 ├── src/
 │   └── input.css       # Tailwind source styles
 ├── dist/
