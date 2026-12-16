@@ -107,6 +107,8 @@ collections:
               - { name: primary_cta, label: Main button, widget: string }
               - { name: secondary_cta, label: Second link, widget: string }
           - { name: nav_cta, label: Top menu button, widget: string }
+          - { name: linkedin_label, label: LinkedIn link text, widget: string, hint: Shown in the top menu and the mobile menu. }
+          - { name: substack_label, label: Substack link text, widget: string }
           - name: clients
             label: Client logos section
             widget: object
@@ -120,12 +122,22 @@ collections:
             fields:
               - { name: heading, label: Heading, widget: string }
               - { name: intro, label: Intro, widget: text }
+              - { name: featured_label, label: Featured project label, widget: string }
+              - { name: featured_link, label: Featured project link text, widget: string }
+              - { name: card_link, label: Card link text, widget: string }
+              - { name: challenge_heading, label: Panel heading for the challenge, widget: string }
+              - { name: solution_heading, label: Panel heading for the solution, widget: string }
+              - { name: impact_heading, label: Panel heading for the impact, widget: string }
           - name: platforms
             label: Platforms section
             widget: object
             fields:
               - { name: heading, label: Heading, widget: string }
               - { name: intro, label: Intro, widget: text }
+              - { name: filter_all, label: Show-all filter button, widget: string }
+              - { name: column_name, label: Table heading for the name, widget: string }
+              - { name: column_description, label: Table heading for the description, widget: string }
+              - { name: column_tags, label: Table heading for the tags, widget: string }
           - name: testimonials
             label: Testimonials section
             widget: object
@@ -137,6 +149,8 @@ collections:
             fields:
               - { name: heading, label: Heading, widget: string }
               - { name: intro, label: Intro, widget: string }
+              - { name: name_label, label: Name box label, widget: string }
+              - { name: email_label, label: Email box label, widget: string }
               - { name: message_label, label: Message box label, widget: string }
               - { name: submit_label, label: Submit button, widget: string }
 
@@ -193,16 +207,38 @@ collections:
               - { name: description, label: Description, widget: string }
               - name: tags
                 label: Tags
-                widget: select
+                widget: relation
+                collection: site
+                file: platform_tags
+                value_field: "items.*.key"
+                display_fields: ["items.*.label"]
+                search_fields: ["items.*.label"]
                 multiple: true
-                options:
-                  - { label: No Code, value: no-code }
-                  - { label: Automations, value: automations }
-                  - { label: App Development, value: app-development }
-                  - { label: Documentation, value: documentation }
-                  - { label: LMS, value: lms }
-                  - { label: AI, value: ai }
-                  - { label: Analytics, value: analytics }
+                required: false
+                hint: Add or rename tags under Platform tags.
+
+      - name: platform_tags
+        label: Platform tags
+        file: _data/platform_tags.yml
+        fields:
+          - name: items
+            label: Tags
+            label_singular: Tag
+            widget: list
+            summary: "{{label}}"
+            hint: Each tag becomes a filter button above the platforms table, in this order.
+            fields:
+              - { name: label, label: Label, widget: string }
+              - name: key
+                label: Key
+                widget: string
+                pattern: ['^[a-z0-9-]+$', 'Use lowercase letters, numbers and dashes only']
+                hint: A short id such as "no-code". Platforms point to this, so change the label freely but leave the key alone once it's in use.
+              - name: color
+                label: Color
+                widget: select
+                default: gray
+                options: [gray, red, orange, amber, yellow, lime, green, emerald, teal, cyan, sky, blue, indigo, violet, purple, fuchsia, pink, rose]
 
       - name: testimonials
         label: Testimonials
@@ -223,6 +259,20 @@ collections:
         label: Site settings
         file: _data/settings.yml
         fields:
+          - { name: site_name, label: Business name, widget: string, hint: Used in the footer, search results and link previews. }
+          - name: logo
+            label: Logo
+            widget: image
+            hint: Shown in the top menu at 32 pixels tall.
+          - name: favicon
+            label: Browser tab icon
+            widget: image
+            hint: A square image, at least 180 pixels.
+          - { name: footer_text, label: Footer text after the year and name, widget: string }
+          - { name: city, label: City, widget: string, hint: Used by search engines. }
+          - { name: region, label: State or region, widget: string }
+          - { name: country, label: Country code, widget: string, hint: Two letters, such as US. }
+          - { name: area_served, label: Area served, widget: string }
           - { name: page_title, label: Browser tab and search result title, widget: string }
           - { name: description, label: Search and link preview description, widget: text }
           - { name: keywords, label: Keywords, widget: string, required: false }

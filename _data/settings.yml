@@ -1,4 +1,12 @@
-# Site-wide settings: search engines, link previews, social links and the contact form.
+# Site-wide settings: name, logo, search engines, link previews, social links and the contact form.
+site_name: "Prep Work"
+logo: /assets/Wordmark.png
+favicon: /assets/Favicon.png
+city: "Austin"
+region: "TX"
+country: "US"
+area_served: "Worldwide"
+footer_text: "All rights reserved."
 page_title: "Prep Work - Building scalable systems, happy customers"
 description: "A boutique consultancy based in Austin, TX specializing in fractional leadership, CX strategy, business automation, and operations."
 keywords: "fractional leadership, CX strategy, customer experience, business automation, operations consulting, Austin TX, consultancy, AI integration, app development"
