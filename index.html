@@ -14,7 +14,7 @@
   <title>{{ s.page_title | escape }}</title>
   <meta name="description" content="{{ s.description | escape }}">
   <meta name="robots" content="index, follow">
-  <meta name="author" content="Prep Work">
+  <meta name="author" content="{{ s.site_name | escape }}">
   <meta name="keywords" content="{{ s.keywords | escape }}">
   <link rel="canonical" href="{{ '/' | absolute_url }}">
 
@@ -25,7 +25,7 @@
   <meta property="og:description" content="{{ s.description | escape }}">
   <meta property="og:image" content="{{ share_image }}">
   <meta property="og:image:alt" content="{{ s.share_image_alt | escape }}">
-  <meta property="og:site_name" content="Prep Work">
+  <meta property="og:site_name" content="{{ s.site_name | escape }}">
   <meta property="og:locale" content="en_US">
 
   <!-- Twitter Card -->
@@ -41,18 +41,18 @@
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": "Prep Work",
+    "name": {{ s.site_name | jsonify }},
     "description": {{ s.description | jsonify }},
     "url": "{{ site.url }}",
-    "logo": "{{ '/assets/Wordmark.png' | absolute_url }}",
+    "logo": "{{ s.logo | absolute_url }}",
     "image": "{{ share_image }}",
     "address": {
       "@type": "PostalAddress",
-      "addressLocality": "Austin",
-      "addressRegion": "TX",
-      "addressCountry": "US"
+      "addressLocality": {{ s.city | jsonify }},
+      "addressRegion": {{ s.region | jsonify }},
+      "addressCountry": {{ s.country | jsonify }}
     },
-    "areaServed": "Worldwide",
+    "areaServed": {{ s.area_served | jsonify }},
     "serviceType": {{ site.data.services.items | map: "title" | jsonify }},
     "sameAs": [
       {{ s.linkedin_url | jsonify }}{% if s.substack_url %},
@@ -62,7 +62,7 @@
   </script>
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="{{ '/assets/Favicon.png' | relative_url }}">
+  <link rel="icon" type="image/png" href="{{ s.favicon | relative_url }}">
 
   <!-- Preconnect to external origins for faster loading -->
   <link rel="preconnect" href="https://rsms.me" crossorigin>
@@ -86,8 +86,8 @@
       <nav aria-label="Global" class="flex items-center justify-between p-6 lg:px-8">
         <div class="flex lg:flex-1">
           <a href="#" class="-m-1.5 p-1.5">
-            <span class="sr-only">Prep Work</span>
-            <img src="{{ '/assets/Wordmark.png' | relative_url }}" alt="" class="h-8 w-auto" width="133" height="32" fetchpriority="high" />
+            <span class="sr-only">{{ s.site_name | escape }}</span>
+            <img src="{{ s.logo | relative_url }}" alt="" class="h-8 w-auto" width="133" height="32" fetchpriority="high" />
           </a>
         </div>
         <div class="flex lg:hidden">
@@ -101,12 +101,12 @@
         <div class="hidden lg:flex lg:flex-1 lg:justify-end lg:items-center lg:gap-x-6">
           <a href="{{ s.linkedin_url }}" target="_blank" rel="noopener" class="text-sm/6 font-semibold text-gray-900 flex items-center gap-x-1">
             {% include social-icon.html name="linkedin" class="size-4" %}
-            LinkedIn
+            {{ home.linkedin_label | escape }}
           </a>
           {%- if s.substack_url %}
           <a href="{{ s.substack_url }}" target="_blank" rel="noopener" class="text-sm/6 font-semibold text-gray-900 flex items-center gap-x-1">
             {% include social-icon.html name="substack" class="size-4" %}
-            Substack
+            {{ home.substack_label | escape }}
           </a>
           {%- endif %}
           <a href="#contact" class="rounded-md bg-red-500 px-3.5 py-2 text-sm font-semibold text-white shadow-xs hover:bg-red-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500">{{ home.nav_cta | escape }}</a>
@@ -118,8 +118,8 @@
             <el-dialog-panel class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
               <div class="flex items-center justify-between">
                 <a href="#" class="-m-1.5 p-1.5">
-                  <span class="sr-only">Prep Work</span>
-                  <img src="{{ '/assets/Wordmark.png' | relative_url }}" alt="" class="h-8 w-auto" width="133" height="32" />
+                  <span class="sr-only">{{ s.site_name | escape }}</span>
+                  <img src="{{ s.logo | relative_url }}" alt="" class="h-8 w-auto" width="133" height="32" />
                 </a>
                 <button type="button" command="close" commandfor="mobile-menu" class="-m-2.5 rounded-md p-2.5 text-gray-700">
                   <span class="sr-only">Close menu</span>
@@ -131,9 +131,9 @@
               <div class="mt-6 flow-root">
                 <div class="-my-6 divide-y divide-gray-500/10">
                   <div class="space-y-2 py-6">
-                    <a href="{{ s.linkedin_url }}" target="_blank" rel="noopener" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">LinkedIn</a>
+                    <a href="{{ s.linkedin_url }}" target="_blank" rel="noopener" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">{{ home.linkedin_label | escape }}</a>
                     {%- if s.substack_url %}
-                    <a href="{{ s.substack_url }}" target="_blank" rel="noopener" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">Substack</a>
+                    <a href="{{ s.substack_url }}" target="_blank" rel="noopener" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">{{ home.substack_label | escape }}</a>
                     {%- endif %}
                   </div>
                   <div class="py-6">
@@ -247,11 +247,11 @@
           <div class="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10"></div>
         </div>
         <div class="flex flex-col justify-center">
-          <span class="text-sm font-semibold text-red-500">Featured Project</span>
+          <span class="text-sm font-semibold text-red-500">{{ home.case_studies.featured_label | escape }}</span>
           <h3 class="mt-2 text-2xl font-semibold tracking-tight text-gray-900">{{ featured.title | escape }}</h3>
           <p class="mt-4 text-sm text-gray-600">{{ featured.summary | escape }}</p>
           <div class="mt-6">
-            <span class="text-sm font-semibold text-red-500 group-hover:text-red-400">Read the full story <span aria-hidden="true">&rarr;</span></span>
+            <span class="text-sm font-semibold text-red-500 group-hover:text-red-400">{{ home.case_studies.featured_link | escape }} <span aria-hidden="true">&rarr;</span></span>
           </div>
         </div>
       </button>
@@ -271,7 +271,7 @@
             <p class="mt-2 text-sm text-gray-600">{{ cs.summary | escape }}</p>
           </div>
           <div class="mt-4">
-            <span class="text-sm font-semibold text-red-500 group-hover:text-red-400">Read more <span aria-hidden="true">&rarr;</span></span>
+            <span class="text-sm font-semibold text-red-500 group-hover:text-red-400">{{ home.case_studies.card_link | escape }} <span aria-hidden="true">&rarr;</span></span>
           </div>
         </button>
         {%- endfor %}
@@ -300,11 +300,11 @@
             <h2 id="case-study-{{ cs.slug }}-title" class="mt-6 text-2xl font-semibold text-gray-900">{{ cs.title | escape }}</h2>
             <div class="mt-6 space-y-6 text-sm text-gray-600">
               <div>
-                <h3 class="font-semibold text-gray-900">The Challenge</h3>
+                <h3 class="font-semibold text-gray-900">{{ home.case_studies.challenge_heading | escape }}</h3>
                 <p class="mt-2">{{ cs.challenge | escape }}</p>
               </div>
               <div>
-                <h3 class="font-semibold text-gray-900">The Solution</h3>
+                <h3 class="font-semibold text-gray-900">{{ home.case_studies.solution_heading | escape }}</h3>
                 <p class="mt-2">{{ cs.solution_intro | escape }}</p>
                 {%- if cs.solution_points.size > 0 %}
                 <ul class="mt-2 list-disc list-inside space-y-1">
@@ -316,7 +316,7 @@
               </div>
               {%- if cs.impact.size > 0 %}
               <div>
-                <h3 class="font-semibold text-gray-900">The Impact</h3>
+                <h3 class="font-semibold text-gray-900">{{ home.case_studies.impact_heading | escape }}</h3>
                 <ul class="mt-2 space-y-2">
                   {%- for item in cs.impact %}
                   <li><strong>{{ item.headline | escape }}</strong> {{ item.detail | escape }}</li>
@@ -349,9 +349,9 @@
 
       <!-- Filter Buttons -->
       <div class="mt-8 flex flex-wrap gap-2" id="platform-filters" role="group" aria-label="Filter platforms">
-        <button type="button" data-filter="all" aria-pressed="true" class="filter-btn inline-flex items-center rounded-md bg-gray-900 px-2 py-1 text-xs font-medium text-white ring-2 ring-offset-1 ring-gray-900">All</button>
-        {%- for tag in site.data.platform_tags %}
-        <button type="button" data-filter="{{ tag.key }}" aria-pressed="false" class="filter-btn inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset {{ tag.classes }} {{ tag.hover }}">{{ tag.label }}</button>
+        <button type="button" data-filter="all" aria-pressed="true" class="filter-btn inline-flex items-center rounded-md bg-gray-900 px-2 py-1 text-xs font-medium text-white ring-2 ring-offset-1 ring-gray-900">{{ home.platforms.filter_all | escape }}</button>
+        {%- for tag in site.data.platform_tags.items %}
+        <button type="button" data-filter="{{ tag.key }}" aria-pressed="false" class="filter-btn inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset bg-{{ tag.color }}-50 text-{{ tag.color }}-700 ring-{{ tag.color }}-600/20 hover:bg-{{ tag.color }}-100">{{ tag.label | escape }}</button>
         {%- endfor %}
       </div>
 
@@ -359,9 +359,9 @@
         <table class="min-w-full divide-y divide-gray-200">
           <thead class="bg-gray-50">
             <tr>
-              <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Name</th>
-              <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 sm:table-cell">Description</th>
-              <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Tags</th>
+              <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">{{ home.platforms.column_name | escape }}</th>
+              <th scope="col" class="hidden px-3 py-3.5 text-left text-sm font-semibold text-gray-900 sm:table-cell">{{ home.platforms.column_description | escape }}</th>
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">{{ home.platforms.column_tags | escape }}</th>
             </tr>
           </thead>
           <tbody id="platforms-table" class="divide-y divide-gray-200 bg-white">
@@ -377,9 +377,9 @@
               <td class="hidden px-3 py-4 text-sm text-gray-500 sm:table-cell">{{ platform.description | escape }}</td>
               <td class="px-3 py-4 text-sm">
                 {%- for key in platform.tags %}
-                {%- assign tag = site.data.platform_tags | where: "key", key | first %}
+                {%- assign tag = site.data.platform_tags.items | where: "key", key | first %}
                 {%- if tag %}
-                <span class="{% unless forloop.first %}ml-1 {% endunless %}inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset {{ tag.classes }}">{{ tag.label }}</span>
+                <span class="{% unless forloop.first %}ml-1 {% endunless %}inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset bg-{{ tag.color }}-50 text-{{ tag.color }}-700 ring-{{ tag.color }}-600/20">{{ tag.label | escape }}</span>
                 {%- endif %}
                 {%- endfor %}
               </td>
@@ -439,13 +439,13 @@
 
       <div class="grid grid-cols-1 gap-x-8 gap-y-6">
         <div>
-          <label for="name" class="block text-sm/6 font-semibold text-gray-900">Name</label>
+          <label for="name" class="block text-sm/6 font-semibold text-gray-900">{{ home.contact.name_label | escape }}</label>
           <div class="mt-2.5">
             <input id="name" type="text" name="name" autocomplete="name" required class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-red-500" />
           </div>
         </div>
         <div>
-          <label for="email" class="block text-sm/6 font-semibold text-gray-900">Email</label>
+          <label for="email" class="block text-sm/6 font-semibold text-gray-900">{{ home.contact.email_label | escape }}</label>
           <div class="mt-2.5">
             <input id="email" type="email" name="email" autocomplete="email" placeholder="name@example.com" required class="block w-full rounded-md bg-white px-3.5 py-2 text-base text-gray-900 outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 focus:outline-2 focus:-outline-offset-2 focus:outline-red-500" />
           </div>
@@ -469,18 +469,18 @@
     <div class="mx-auto max-w-7xl px-6 py-12 md:flex md:items-center md:justify-between lg:px-8">
       <div class="flex justify-center gap-x-6 md:order-2">
         <a href="{{ s.linkedin_url }}" target="_blank" rel="noopener" class="text-gray-400 hover:text-gray-300">
-          <span class="sr-only">LinkedIn</span>
+          <span class="sr-only">{{ home.linkedin_label | escape }}</span>
           {% include social-icon.html name="linkedin" class="size-6" %}
         </a>
         {%- if s.substack_url %}
         <a href="{{ s.substack_url }}" target="_blank" rel="noopener" class="text-gray-400 hover:text-gray-300">
-          <span class="sr-only">Substack</span>
+          <span class="sr-only">{{ home.substack_label | escape }}</span>
           {% include social-icon.html name="substack" class="size-6" %}
         </a>
         {%- endif %}
       </div>
       <p class="mt-8 text-center text-sm/6 text-gray-400 md:order-1 md:mt-0">
-        &copy; {{ site.time | date: "%Y" }} Prep Work. All rights reserved.
+        &copy; {{ site.time | date: "%Y" }} {{ s.site_name | escape }}. {{ s.footer_text | escape }}
       </p>
     </div>
   </footer>

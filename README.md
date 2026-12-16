@@ -24,12 +24,13 @@ Everything on the home page lives in plain files:
 | What | Where |
 | --- | --- |
 | Case studies (cards and side panels) | `_case_studies/*.md`, one file each |
-| Section headings and intro copy | `_data/home.yml` |
+| Section headings, intro copy, button and link text, form labels | `_data/home.yml` |
 | Services | `_data/services.yml` |
 | Client logos | `_data/clients.yml` |
 | Platforms | `_data/platforms.yml` |
+| Platform tags (filter buttons, labels, colors) | `_data/platform_tags.yml` |
 | Testimonials | `_data/testimonials.yml` |
-| Page title, link preview, social links, contact form | `_data/settings.yml` |
+| Business name, logo, tab icon, footer, location, page title, link preview, social links, contact form | `_data/settings.yml` |
 | Images | `assets/` |
 
 ### Using the CMS
@@ -40,9 +41,11 @@ Everything on the home page lives in plain files:
 
 You can also edit a local clone without a token: open `/admin/` from a local preview in Chrome or Edge and choose **Work with Local Repository**.
 
-Case studies are sorted by their **Order** number. The first one marked **Featured** gets the large card. Untick **Show on site** to hide one without deleting it.
+Case studies are sorted on the site by their **Order** number. In the CMS list you can also sort by **Published** date, title, category, or when each one was last changed (read from GitHub), filter to shown, hidden or featured ones, and group by year or category. **Published** fills in today's date for new case studies and isn't shown on the site. The first one marked **Featured** gets the large card. Untick **Show on site** to hide one without deleting it.
 
-Platform tags and their colors are set in `_data/platform_tags.yml`. New Tailwind classes only take effect after `npm run build`, so stick to the existing tags in the CMS.
+Platform tags are edited under **Home page > Platform tags**. Each tag has a label, a key that platforms point to (leave it alone once it's in use) and a color. The colors in the CMS list are all prebuilt into `dist/output.css` (see the `@source inline` line in `src/input.css`), so any of them works without a rebuild.
+
+The invoice generator at `/invoice-generator/` is a working tool rather than a content page, so it stays as code.
 
 ## Development
 

@@ -4,6 +4,7 @@ category: Platform Development
 featured: false
 published: true
 order: 3
+date: 2026-01-27
 summary: Built a global campaign management platform to unify 100K+ product and creative assets, streamlining marketing operations across teams and regions.
 image: https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600&auto=format&fit=crop&q=60
 image_alt: ''

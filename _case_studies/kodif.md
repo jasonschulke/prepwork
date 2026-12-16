@@ -4,6 +4,7 @@ category: ''
 featured: true
 published: true
 order: 1
+date: 2026-01-26
 summary: 'Built a learning management system and product certification course for Kodif''s AI-powered customer service platform. The structured training content serves dual purposes: educating customers while providing high-quality source material for AI agent training.'
 image: https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&auto=format&fit=crop&q=60
 image_alt: ''

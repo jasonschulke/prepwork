@@ -4,6 +4,7 @@ category: Mobile App Development
 featured: false
 published: true
 order: 4
+date: 2026-01-27
 summary: Built an individualized workout and exercise mobile app helping local fitness enthusiasts achieve their personal health goals.
 image: https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&auto=format&fit=crop&q=60
 image_alt: ''

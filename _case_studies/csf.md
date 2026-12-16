@@ -4,6 +4,7 @@ category: App Development
 featured: false
 published: true
 order: 2
+date: 2026-01-26
 summary: Developed a custom web app for a modular flooring manufacturer, integrating design, quoting, and production data.
 image: https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format&fit=crop&q=60
 image_alt: ''
