@@ -14,7 +14,7 @@
 {%- assign this_url = page.url -%}
 {%- assign related_services = site.services | sort: "order" | where_exp: "svc", "svc.content contains this_url" -%}
 <!DOCTYPE html>
-<html lang="en" class="bg-white">
+<html lang="en" class="bg-cream">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -54,7 +54,7 @@
 </head>
 <body class="antialiased">
 
-  <div class="bg-white">
+  <div class="bg-cream">
     {% include site-header.html %}
 
     <main>

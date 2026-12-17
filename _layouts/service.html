@@ -7,7 +7,7 @@
 {%- assign seo_description = page.seo_description | default: page.summary | strip_html | strip_newlines | truncate: 160 -%}
 {%- assign services = site.services | sort: "order" -%}
 <!DOCTYPE html>
-<html lang="en" class="bg-white">
+<html lang="en" class="bg-cream">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -43,7 +43,7 @@
 </head>
 <body class="antialiased">
 
-  <div class="bg-white">
+  <div class="bg-cream">
     {% include site-header.html %}
 
     <main>
@@ -63,13 +63,13 @@
     </div>
 
     <!-- Other services -->
-    <div class="bg-white pb-24 sm:pb-32">
+    <div class="bg-cream pb-24 sm:pb-32">
       <div class="mx-auto max-w-7xl px-6 lg:px-8">
         <h2 class="text-2xl font-semibold tracking-tight text-gray-900">Other services</h2>
-        <div class="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {%- for service in services %}
           {%- if service.url == page.url %}{% continue %}{% endif %}
-          <a href="{{ service.url | relative_url }}" class="group flex gap-x-4 rounded-lg">
+          <a href="{{ service.url | relative_url }}" class="group flex gap-x-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-900/5 transition-shadow duration-300 hover:shadow-md">
             {% include service-icon.html name=service.icon %}
             <div>
               <h3 class="text-base font-semibold text-gray-900 group-hover:text-red-500">{{ service.title | escape }}</h3>
