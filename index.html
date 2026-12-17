@@ -8,7 +8,7 @@
 {%- assign featured = case_studies | where: "featured", true | first -%}
 {%- assign services = site.services | sort: "order" -%}
 <!DOCTYPE html>
-<html lang="en" class="bg-white">
+<html lang="en" class="bg-cream">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -59,14 +59,14 @@
 <body class="antialiased">
 
   <!-- Hero Section with Navigation -->
-  <div class="bg-white">
+  <div class="bg-cream">
     {% include site-header.html %}
 
     <main>
     <div class="relative isolate px-6 pt-14 lg:px-8 overflow-hidden">
       <!-- Decorative background gradient -->
       <div aria-hidden="true" class="absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80">
-        <div style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)" class="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-red-200 to-orange-100 opacity-30 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"></div>
+        <div style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)" class="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-red-300 to-orange-200 opacity-40 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"></div>
       </div>
 
       <div class="mx-auto max-w-4xl py-24 sm:py-32 lg:py-40">
@@ -80,9 +80,9 @@
         </div>
 
         <!-- Services Grid -->
-        <div class="mt-16 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {%- for service in services %}
-          <a href="{{ service.url | relative_url }}" class="group flex gap-x-4 rounded-lg">
+          <a href="{{ service.url | relative_url }}" class="group flex gap-x-4 rounded-2xl bg-white p-6 text-left shadow-sm ring-1 ring-gray-900/5 transition-shadow duration-300 hover:shadow-md">
             {% include service-icon.html name=service.icon %}
             <div>
               <h2 class="text-base font-semibold text-gray-900 group-hover:text-red-500">{{ service.title | escape }}</h2>
@@ -95,13 +95,13 @@
 
       <!-- Bottom decorative gradient -->
       <div aria-hidden="true" class="absolute inset-x-0 top-[calc(100%-13rem)] -z-10 transform-gpu overflow-hidden blur-3xl sm:top-[calc(100%-30rem)]">
-        <div style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)" class="relative left-[calc(50%+3rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 bg-gradient-to-tr from-orange-100 to-red-100 opacity-30 sm:left-[calc(50%+36rem)] sm:w-[72.1875rem]"></div>
+        <div style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)" class="relative left-[calc(50%+3rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 bg-gradient-to-tr from-orange-200 to-red-200 opacity-30 sm:left-[calc(50%+36rem)] sm:w-[72.1875rem]"></div>
       </div>
     </div>
   </div>
 
   <!-- Logo Cloud -->
-  <div id="clients" class="bg-gray-50 py-24 sm:py-32 overflow-x-clip">
+  <div id="clients" class="bg-sand py-24 sm:py-32 overflow-x-clip">
     <div class="mx-auto max-w-7xl px-6 lg:px-8">
       <h2 class="text-center text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">{{ home.clients.heading | escape }}</h2>
       <div class="relative mt-14 mx-auto max-w-3xl">
@@ -142,7 +142,7 @@
   </div>
 
   <!-- Case Studies Section -->
-  <div id="work" class="relative isolate bg-white py-24 sm:py-32 overflow-hidden">
+  <div id="work" class="relative isolate bg-cream py-24 sm:py-32 overflow-hidden">
     <!-- Decorative background gradient -->
     <div aria-hidden="true" class="absolute inset-x-0 top-0 -z-10 transform-gpu overflow-hidden blur-3xl">
       <div style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)" class="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 bg-gradient-to-tr from-red-200 to-orange-100 opacity-20 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"></div>
@@ -156,7 +156,7 @@
       {%- if featured %}
 
       <!-- Featured Case Study -->
-      <a href="{{ featured.url | relative_url }}" class="mt-16 grid grid-cols-1 gap-x-8 gap-y-8 lg:grid-cols-2 text-left group cursor-pointer rounded-2xl p-6 bg-white ring-1 ring-gray-900/5 transition-all duration-300 hover:bg-gray-50 hover:shadow-md">
+      <a href="{{ featured.url | relative_url }}" class="mt-16 grid grid-cols-1 gap-x-8 gap-y-8 lg:grid-cols-2 text-left group cursor-pointer rounded-2xl p-6 bg-white shadow-sm ring-1 ring-gray-900/5 transition-all duration-300 hover:shadow-md">
         <div class="relative aspect-[16/9] sm:aspect-[2/1] lg:aspect-square lg:shrink-0">
           <img src="{{ featured.image | relative_url }}" alt="{{ featured.image_alt | escape }}" class="absolute inset-0 size-full rounded-2xl bg-gray-50 object-cover transition-transform duration-300 group-hover:scale-[1.02]" loading="lazy" />
           <div class="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10"></div>
@@ -176,7 +176,7 @@
       <div class="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {%- for cs in case_studies %}
         {%- if featured and cs.slug == featured.slug %}{% continue %}{% endif %}
-        <a href="{{ cs.url | relative_url }}" class="relative flex flex-col rounded-2xl bg-gray-50 p-6 text-left group cursor-pointer transition-all duration-300 hover:bg-gray-100 hover:shadow-md">
+        <a href="{{ cs.url | relative_url }}" class="relative flex flex-col rounded-2xl bg-white p-6 text-left group cursor-pointer shadow-sm ring-1 ring-gray-900/5 transition-all duration-300 hover:shadow-md">
           <div class="aspect-[16/9] w-full overflow-hidden rounded-xl bg-gray-100">
             <img src="{{ cs.image | relative_url }}" alt="{{ cs.image_alt | escape }}" class="size-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" />
           </div>
@@ -195,7 +195,7 @@
   </div>
 
   <!-- Platforms Section -->
-  <div class="bg-gray-50 py-24 sm:py-32">
+  <div class="bg-sand py-24 sm:py-32">
     <div class="mx-auto max-w-7xl px-6 lg:px-8">
       <div class="mx-auto max-w-2xl lg:mx-0">
         <h2 class="text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl">{{ home.platforms.heading | escape }}</h2>
@@ -247,7 +247,7 @@
   </div>
 
   <!-- Testimonials Section -->
-  <section class="relative isolate bg-white py-24 sm:py-32 overflow-hidden">
+  <section class="relative isolate bg-cream py-24 sm:py-32 overflow-hidden">
     <!-- Decorative background gradient -->
     <div aria-hidden="true" class="absolute inset-x-0 bottom-0 -z-10 transform-gpu overflow-hidden blur-3xl">
       <div style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)" class="relative left-[calc(50%-11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 bg-gradient-to-tr from-red-200 to-orange-100 opacity-20 sm:left-[calc(50%-30rem)] sm:w-[72.1875rem]"></div>
@@ -276,7 +276,7 @@
   </section>
 
   <!-- Contact Section -->
-  <div id="contact" class="relative isolate bg-white px-6 py-24 sm:py-32 lg:px-8 overflow-hidden">
+  <div id="contact" class="relative isolate bg-cream px-6 py-24 sm:py-32 lg:px-8 overflow-hidden">
     <!-- Decorative background gradient -->
     <div aria-hidden="true" class="absolute inset-x-0 top-1/2 -z-10 -translate-y-1/2 transform-gpu overflow-hidden blur-3xl">
       <div style="clip-path: polygon(74.1% 44.1%, 100% 61.6%, 97.5% 26.9%, 85.5% 0.1%, 80.7% 2%, 72.5% 32.5%, 60.2% 62.4%, 52.4% 68.1%, 47.5% 58.3%, 45.2% 34.5%, 27.5% 76.7%, 0.1% 64.9%, 17.9% 100%, 27.6% 76.8%, 76.1% 97.7%, 74.1% 44.1%)" class="relative left-[calc(50%+11rem)] aspect-[1155/678] w-[36.125rem] -translate-x-1/2 rotate-[30deg] bg-gradient-to-tr from-red-200 to-orange-100 opacity-20 sm:left-[calc(50%+30rem)] sm:w-[72.1875rem]"></div>
