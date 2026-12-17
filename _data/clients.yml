@@ -1,16 +1,24 @@
 # Client logos in the "You're In Good Company" carousel, in display order.
+# logo_alt describes the logo for screen readers and search engines.
 items:
   - name: "Levi's"
     logo: /assets/levis.png
+    logo_alt: "Levi's logo"
   - name: "Kodif"
     logo: /assets/logo_kodif.png
+    logo_alt: "Kodif logo"
   - name: "AARP"
     logo: /assets/aarp.png
+    logo_alt: "AARP logo"
   - name: "Center Stage Floors"
     logo: /assets/logo_csf.jpg
+    logo_alt: "Center Stage Floors logo"
   - name: "Return Window"
     logo: /assets/logo_return_window.png
+    logo_alt: "Return Window logo"
   - name: "Backstage"
     logo: /assets/backstage.png
+    logo_alt: "Backstage logo"
   - name: "Moove"
     logo: /assets/moove.png
+    logo_alt: "Moove logo"

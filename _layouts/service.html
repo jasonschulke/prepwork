@@ -1,0 +1,90 @@
+---
+# One service page, such as /services/airtable-development/. Its copy lives in _services/*.md (edited in the CMS under Services).
+---
+{%- assign s = site.data.settings -%}
+{%- assign fallback_title = page.title | append: " | " | append: s.site_name -%}
+{%- assign seo_title = page.seo_title | default: fallback_title -%}
+{%- assign seo_description = page.seo_description | default: page.summary | strip_html | strip_newlines | truncate: 160 -%}
+{%- assign services = site.services | sort: "order" -%}
+<!DOCTYPE html>
+<html lang="en" class="bg-white">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% include seo.html title=seo_title description=seo_description url=page.url image=page.share_image noindex=page.noindex %}
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": {{ page.title | jsonify }},
+    "serviceType": {{ page.title | jsonify }},
+    "description": {{ seo_description | jsonify }},
+    "url": "{{ page.url | absolute_url }}",
+    "areaServed": {{ s.area_served | jsonify }},
+    "provider": {
+      "@type": "ProfessionalService",
+      "@id": "{{ '/' | absolute_url }}#organization",
+      "name": {{ s.site_name | jsonify }},
+      "url": "{{ '/' | absolute_url }}",
+      "logo": "{{ s.logo | absolute_url }}",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": {{ s.city | jsonify }},
+        "addressRegion": {{ s.region | jsonify }},
+        "addressCountry": {{ s.country | jsonify }}
+      }
+    }
+  }
+  </script>
+
+{% include head-assets.html %}
+</head>
+<body class="antialiased">
+
+  <div class="bg-white">
+    {% include site-header.html %}
+
+    <main>
+    <div class="relative isolate px-6 pt-14 lg:px-8 overflow-hidden">
+{% include page-gradient.html %}
+      <article class="mx-auto max-w-3xl py-24 sm:py-32">
+        <div class="flex items-center gap-x-3">
+          {% include service-icon.html name=page.icon %}
+          <a href="{{ '/' | relative_url }}" class="text-sm font-semibold text-red-500 hover:text-red-400">{{ s.site_name | escape }}</a>
+        </div>
+        <h1 class="mt-4 text-4xl font-semibold tracking-tight text-balance text-gray-900 sm:text-5xl">{{ page.title | escape }}</h1>
+        <p class="mt-6 text-lg/8 text-gray-600">{{ page.summary | escape }}</p>
+        <div class="page-copy mt-12 text-base/7 text-gray-600">
+{{ content }}
+        </div>
+      </article>
+    </div>
+
+    <!-- Other services -->
+    <div class="bg-white pb-24 sm:pb-32">
+      <div class="mx-auto max-w-7xl px-6 lg:px-8">
+        <h2 class="text-2xl font-semibold tracking-tight text-gray-900">Other services</h2>
+        <div class="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {%- for service in services %}
+          {%- if service.url == page.url %}{% continue %}{% endif %}
+          <a href="{{ service.url | relative_url }}" class="group flex gap-x-4 rounded-lg">
+            {% include service-icon.html name=service.icon %}
+            <div>
+              <h3 class="text-base font-semibold text-gray-900 group-hover:text-red-500">{{ service.title | escape }}</h3>
+              <p class="mt-1 text-sm text-gray-600">{{ service.summary | escape }}</p>
+            </div>
+          </a>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
+
+{% include page-cta.html %}
+    </main>
+  </div>
+
+  {% include site-footer.html %}
+</body>
+</html>

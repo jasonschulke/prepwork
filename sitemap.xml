@@ -1,6 +1,10 @@
 ---
 layout: null
+# Lists the home page, every service page and every case study page.
+# Pages marked "Hide from search" (noindex: true) or hidden from the site are left out.
 ---
+{%- assign services = site.services | where_exp: "d", "d.noindex != true" | where_exp: "d", "d.published != false" | sort: "order" -%}
+{%- assign case_studies = site.case_studies | where_exp: "d", "d.noindex != true" | where_exp: "d", "d.published != false" | sort: "order" -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -9,4 +13,14 @@ layout: null
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+  {%- for doc in services %}
+  <url>
+    <loc>{{ doc.url | absolute_url }}</loc>
+  </url>
+  {%- endfor %}
+  {%- for doc in case_studies %}
+  <url>
+    <loc>{{ doc.url | absolute_url }}</loc>
+  </url>
+  {%- endfor %}
 </urlset>

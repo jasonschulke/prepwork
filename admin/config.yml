@@ -22,7 +22,7 @@ collections:
   - name: case_studies
     label: Case studies
     label_singular: Case study
-    description: Projects shown in the Case Studies section. Each one opens in a side panel.
+    description: Projects shown in the Case Studies section. Each one has its own page at prepwork.co/work/<file name>/.
     folder: _case_studies
     extension: md
     format: frontmatter
@@ -30,7 +30,7 @@ collections:
     delete: true
     slug: "{{slug}}"
     identifier_field: title
-    summary: "{{order}}. {{title}} ({{date}}){{published | ternary('', ', hidden')}}"
+    summary: "{{order}}. {{title}} ({{date}}){{published | ternary('', ', hidden')}}{{noindex | ternary(', hidden from search', '')}}"
     # commit_date sorts by when each case study was last changed, read from GitHub. No field needed.
     sortable_fields:
       fields: [order, title, date, category, commit_date]
@@ -100,15 +100,108 @@ collections:
         label: Button label
         widget: string
         required: false
-        hint: Optional button at the bottom of the panel, such as "Try the tool".
+        hint: Optional button at the bottom of the page, such as "Try the tool".
       - name: cta_url
         label: Button link
         widget: string
         required: false
+      - name: seo_title
+        label: Search result title
+        widget: string
+        required: false
+        maxlength: 60
+        hint: The page's title in Google and browser tabs. Keep it under 60 characters and end with "| Prep Work". Leave blank to use the title plus "| Prep Work".
+      - name: seo_description
+        label: Search result description
+        widget: text
+        required: false
+        maxlength: 160
+        hint: The line under the title in Google and link previews. Keep it under 160 characters. Leave blank to use the card summary.
+      - name: share_image
+        label: Link preview image
+        widget: image
+        required: false
+        hint: 1200 by 630 pixels, shown when the page is shared on LinkedIn, Slack and so on. Leave blank to use the site's preview image.
+      - name: noindex
+        label: Hide from search
+        widget: boolean
+        default: false
+        required: false
+        hint: Keeps this page out of Google and the sitemap. The page still works for anyone with the link.
+
+  - name: services
+    label: Services
+    label_singular: Service
+    description: The services on the home page. Each one has its own page at prepwork.co/services/<slug>/.
+    folder: _services
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{fields.slug}}"
+    identifier_field: title
+    summary: "{{order}}. {{title}}{{noindex | ternary(', hidden from search', '')}}"
+    sortable_fields:
+      fields: [order, title, commit_date]
+      default: { field: order, direction: ascending }
+    fields:
+      - { name: title, label: Title, widget: string, hint: Shown on the home page card and as the page heading. }
+      - name: slug
+        label: Page address
+        widget: string
+        pattern: ['^[a-z0-9-]+$', 'Use lowercase letters, numbers and dashes only']
+        hint: The part after prepwork.co/services/, such as airtable-development. Changing it moves the page, so links to the old address stop working.
+      - name: order
+        label: Order
+        widget: number
+        value_type: int
+        default: 99
+        hint: Lower numbers come first on the home page.
+      - name: icon
+        label: Icon
+        widget: select
+        options:
+          - { label: People, value: people }
+          - { label: Chat bubbles, value: chat }
+          - { label: Gear, value: gear }
+          - { label: Grid of squares, value: grid }
+          - { label: Code terminal, value: terminal }
+          - { label: Sparkles, value: sparkles }
+      - name: summary
+        label: Card summary
+        widget: text
+        hint: One or two sentences shown on the home page card and under the page heading.
+      - name: seo_title
+        label: Search result title
+        widget: string
+        required: false
+        maxlength: 60
+        hint: The page's title in Google and browser tabs. Keep it under 60 characters and end with "| Prep Work". Leave blank to use the title plus "| Prep Work".
+      - name: seo_description
+        label: Search result description
+        widget: text
+        required: false
+        maxlength: 160
+        hint: The line under the title in Google and link previews. Keep it under 160 characters. Leave blank to use the card summary.
+      - name: share_image
+        label: Link preview image
+        widget: image
+        required: false
+        hint: 1200 by 630 pixels, shown when the page is shared on LinkedIn, Slack and so on. Leave blank to use the site's preview image.
+      - name: noindex
+        label: Hide from search
+        widget: boolean
+        default: false
+        required: false
+        hint: Keeps this page out of Google and the sitemap. The page still works for anyone with the link.
+      - name: body
+        label: Page copy
+        widget: markdown
+        hint: Use "##" headings for sections such as "Who this is for", "What I do", "How an engagement runs" and "Related work". Link case studies as /work/<file name>/.
 
   - name: site
     label: Home page
-    description: Copy, logos, platforms and testimonials on the home page.
+    description: Copy, logos, platforms and testimonials on the home page. Services are under Services.
     editor: { preview: false }
     files:
       - name: home
@@ -142,9 +235,9 @@ collections:
               - { name: featured_label, label: Featured project label, widget: string }
               - { name: featured_link, label: Featured project link text, widget: string }
               - { name: card_link, label: Card link text, widget: string }
-              - { name: challenge_heading, label: Panel heading for the challenge, widget: string }
-              - { name: solution_heading, label: Panel heading for the solution, widget: string }
-              - { name: impact_heading, label: Panel heading for the impact, widget: string }
+              - { name: challenge_heading, label: Case study page heading for the challenge, widget: string }
+              - { name: solution_heading, label: Case study page heading for the solution, widget: string }
+              - { name: impact_heading, label: Case study page heading for the impact, widget: string }
           - name: platforms
             label: Platforms section
             widget: object
@@ -171,29 +264,6 @@ collections:
               - { name: message_label, label: Message box label, widget: string }
               - { name: submit_label, label: Submit button, widget: string }
 
-      - name: services
-        label: Services
-        file: _data/services.yml
-        fields:
-          - name: items
-            label: Services
-            label_singular: Service
-            widget: list
-            summary: "{{title}}"
-            fields:
-              - { name: title, label: Title, widget: string }
-              - { name: description, label: Description, widget: text }
-              - name: icon
-                label: Icon
-                widget: select
-                options:
-                  - { label: People, value: people }
-                  - { label: Chat bubbles, value: chat }
-                  - { label: Gear, value: gear }
-                  - { label: Grid of squares, value: grid }
-                  - { label: Code terminal, value: terminal }
-                  - { label: Sparkles, value: sparkles }
-
       - name: clients
         label: Client logos
         file: _data/clients.yml
@@ -209,6 +279,11 @@ collections:
                 label: Logo
                 widget: image
                 hint: Shown at up to 112 by 48 pixels. Upload around 336 pixels wide or smaller.
+              - name: logo_alt
+                label: Logo description
+                widget: string
+                required: false
+                hint: Describes the logo for screen readers and search engines, such as "Kodif logo". Leave blank to use the name.
 
       - name: platforms
         label: Platforms
@@ -290,8 +365,18 @@ collections:
           - { name: region, label: State or region, widget: string }
           - { name: country, label: Country code, widget: string, hint: Two letters, such as US. }
           - { name: area_served, label: Area served, widget: string }
-          - { name: page_title, label: Browser tab and search result title, widget: string }
-          - { name: description, label: Search and link preview description, widget: text }
+          - name: knows_about
+            label: Topics for search engines
+            widget: list
+            required: false
+            field: { name: topic, label: Topic, widget: string }
+            hint: Subjects Prep Work is an expert in, such as Airtable or Customer education. Search engines read these; visitors don't see them.
+          - { name: founder_name, label: Founder name, widget: string, required: false, hint: Used by search engines; visitors don't see it. }
+          - { name: founder_title, label: Founder job title, widget: string, required: false }
+          - { name: founder_url, label: Founder website, widget: string, required: false }
+          - { name: founder_linkedin_url, label: Founder LinkedIn link, widget: string, required: false }
+          - { name: page_title, label: Home page title in search results and browser tabs, widget: string, maxlength: 60, hint: Keep it under 60 characters. }
+          - { name: description, label: Home page description in search results and link previews, widget: text, maxlength: 160, hint: Keep it under 160 characters. }
           - { name: keywords, label: Keywords, widget: string, required: false }
           - name: share_image
             label: Link preview image

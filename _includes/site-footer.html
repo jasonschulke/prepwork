@@ -1,0 +1,21 @@
+{%- comment -%} Footer, shared by every page. {%- endcomment -%}
+  <!-- Footer -->
+  <footer class="bg-gray-900">
+    <div class="mx-auto max-w-7xl px-6 py-12 md:flex md:items-center md:justify-between lg:px-8">
+      <div class="flex justify-center gap-x-6 md:order-2">
+        <a href="{{ site.data.settings.linkedin_url }}" target="_blank" rel="noopener" class="text-gray-400 hover:text-gray-300">
+          <span class="sr-only">{{ site.data.home.linkedin_label | escape }}</span>
+          {% include social-icon.html name="linkedin" class="size-6" %}
+        </a>
+        {%- if site.data.settings.substack_url %}
+        <a href="{{ site.data.settings.substack_url }}" target="_blank" rel="noopener" class="text-gray-400 hover:text-gray-300">
+          <span class="sr-only">{{ site.data.home.substack_label | escape }}</span>
+          {% include social-icon.html name="substack" class="size-6" %}
+        </a>
+        {%- endif %}
+      </div>
+      <p class="mt-8 text-center text-sm/6 text-gray-400 md:order-1 md:mt-0">
+        &copy; {{ site.time | date: "%Y" }} {{ site.data.settings.site_name | escape }}. {{ site.data.settings.footer_text | escape }}
+      </p>
+    </div>
+  </footer>

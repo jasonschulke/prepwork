@@ -1,5 +1,5 @@
 # GitHub Pages builds this site with Jekyll whenever main changes.
-# Copy lives in _data/*.yml and _case_studies/*.md; edit it at /admin (Sveltia CMS).
+# Copy lives in _data/*.yml, _services/*.md and _case_studies/*.md; edit it at /admin (Sveltia CMS).
 title: Prep Work
 url: https://prepwork.co
 baseurl: ""
@@ -10,9 +10,21 @@ plugins:
 redirect_from:
   json: false
 
+# Each service and case study gets its own page.
+# A service's address comes from its slug field; a case study's from its file name.
 collections:
+  services:
+    output: true
+    permalink: /services/:slug/
   case_studies:
-    output: false
+    output: true
+    permalink: /work/:name/
+
+defaults:
+  - scope: { path: "", type: services }
+    values: { layout: service }
+  - scope: { path: "", type: case_studies }
+    values: { layout: case-study }
 
 # Keep source and reference files off the published site.
 exclude:
