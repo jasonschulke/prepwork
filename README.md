@@ -5,27 +5,29 @@ A boutique consultancy website built with Tailwind CSS.
 ## About
 
 Prep Work is an Austin, TX-based consultancy specializing in:
-- Fractional Leadership
-- Custom App Development
-- Workflow Automation
-- Technical Documentation
+- Airtable Development
+- API & Integrations
+- Backend Systems
+- Operations & Project Management
+- Customer Support Operations
+- Customer Success & Education
 
 ## Tech Stack
 
-- **HTML + Jekyll** - One page, filled in from the content files below when GitHub Pages builds the site
+- **HTML + Jekyll** - A home page plus one page per service (`/services/<slug>/`) and per case study (`/work/<file name>/`), filled in from the content files below when GitHub Pages builds the site
 - **Tailwind CSS v4** - Styling
 - **Sveltia CMS** - Editor at `/admin/` for copy, images and case studies
 - **GitHub Pages** - Hosting (deploy from the `main` branch; Pages runs Jekyll on every push)
 
 ## Editing content
 
-Everything on the home page lives in plain files:
+Everything on the site lives in plain files:
 
 | What | Where |
 | --- | --- |
-| Case studies (cards and side panels) | `_case_studies/*.md`, one file each |
+| Case studies (home page cards and their own pages) | `_case_studies/*.md`, one file each |
 | Section headings, intro copy, button and link text, form labels | `_data/home.yml` |
-| Services | `_data/services.yml` |
+| Services (home page cards and their own pages) | `_services/*.md`, one file each |
 | Client logos | `_data/clients.yml` |
 | Platforms | `_data/platforms.yml` |
 | Platform tags (filter buttons, labels, colors) | `_data/platform_tags.yml` |
@@ -40,6 +42,10 @@ Everything on the home page lives in plain files:
 3. Edit and save. Each save is a commit to `main`, and GitHub Pages republishes the site a minute or two later.
 
 You can also edit a local clone without a token: open `/admin/` from a local preview in Chrome or Edge and choose **Work with Local Repository**.
+
+Services are sorted by their **Order** number. A service's page address comes from its **Page address** (slug) field, and its page copy is Markdown.
+
+Each service and case study has its own search result title and description, link preview image, and a **Hide from search** switch. Pages hidden from search get a `noindex` tag and are left out of `sitemap.xml`, which lists the home page and every other service and case study page.
 
 Case studies are sorted on the site by their **Order** number. In the CMS list you can also sort by **Published** date, title, category, or when each one was last changed (read from GitHub), filter to shown, hidden or featured ones, and group by year or category. **Published** fills in today's date for new case studies and isn't shown on the site. The first one marked **Featured** gets the large card. Untick **Show on site** to hide one without deleting it.
 
@@ -97,10 +103,11 @@ The site automatically deploys to GitHub Pages when changes are pushed to the `m
 ```
 ├── index.html          # Page template (Jekyll + Liquid)
 ├── _config.yml         # Jekyll settings
-├── _layouts/           # The invoice generator tool
+├── _layouts/           # Service and case study pages, and the invoice generator tool
+├── _services/          # One Markdown file per service
 ├── _case_studies/      # One Markdown file per case study
-├── _data/              # Home page copy, services, logos, platforms, testimonials
-├── _includes/          # Icon snippets
+├── _data/              # Home page copy, logos, platforms, testimonials, site settings
+├── _includes/          # Shared head, menu, footer and icon snippets
 ├── admin/              # Sveltia CMS (index.html + config.yml)
 ├── src/
 │   └── input.css       # Tailwind source styles

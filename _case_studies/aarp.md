@@ -3,6 +3,7 @@ title: Coordination Platform for AARP
 category: Platform Development
 featured: false
 published: true
+noindex: true
 order: 5
 date: 2026-01-27
 summary: Delivered a coordination platform for AARP's Public Policy Institute to manage campaigns, events, and publications, improving cross-team collaboration.

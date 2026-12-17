@@ -1,0 +1,17 @@
+{%- comment -%} Tab icon, fonts, Tailwind CSS and TailwindPlus Elements, shared by every page. {%- endcomment -%}
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="{{ site.data.settings.favicon | relative_url }}">
+
+  <!-- Preconnect to external origins for faster loading -->
+  <link rel="preconnect" href="https://rsms.me" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+
+  <!-- Inter font (the stylesheet sets font-display: swap) -->
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+
+  <!-- Tailwind CSS -->
+  <link rel="stylesheet" href="{{ '/dist/output.css' | relative_url }}">
+
+  <!-- TailwindPlus Elements (the mobile menu) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script>

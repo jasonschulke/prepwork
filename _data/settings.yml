@@ -6,10 +6,27 @@ city: "Austin"
 region: "TX"
 country: "US"
 area_served: "Worldwide"
+# Topics search engines should connect with Prep Work (the home page's structured data).
+knows_about:
+  - Airtable
+  - Airtable API
+  - API integration
+  - Backend development
+  - Operations
+  - Standard operating procedures
+  - Customer support operations
+  - Customer education
+  - Customer success
+  - Learning management systems
+# The founder, for search engines (the home page's structured data).
+founder_name: "Jason Schulke"
+founder_title: "Principal Solutions Architect"
+founder_url: https://jasonschulke.com
+founder_linkedin_url: https://www.linkedin.com/in/jasonschulke/
 footer_text: "All rights reserved."
-page_title: "Prep Work - Building scalable systems, happy customers"
-description: "A boutique consultancy based in Austin, TX specializing in fractional leadership, CX strategy, business automation, and operations."
-keywords: "fractional leadership, CX strategy, customer experience, business automation, operations consulting, Austin TX, consultancy, AI integration, app development"
+page_title: "Prep Work - Airtable, API and Customer Support Consulting"
+description: "Airtable and API development, backend systems, and support and customer success consulting from a former Airtable support ops lead in Austin."
+keywords: "Airtable consultant, Airtable developer, Airtable API integration, backend development, SOP writing, project management, customer support consulting, customer education, customer success, Austin TX"
 share_image: /assets/og-image.png
 share_image_alt: "Prep Work: Building scalable systems, happy customers"
 linkedin_url: https://www.linkedin.com/company/prep-work

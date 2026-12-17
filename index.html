@@ -6,41 +6,20 @@
 {%- assign share_image = s.share_image | absolute_url -%}
 {%- assign case_studies = site.case_studies | where_exp: "c", "c.published != false" | sort: "order" -%}
 {%- assign featured = case_studies | where: "featured", true | first -%}
+{%- assign services = site.services | sort: "order" -%}
 <!DOCTYPE html>
 <html lang="en" class="bg-white">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ s.page_title | escape }}</title>
-  <meta name="description" content="{{ s.description | escape }}">
-  <meta name="robots" content="index, follow">
-  <meta name="author" content="{{ s.site_name | escape }}">
-  <meta name="keywords" content="{{ s.keywords | escape }}">
-  <link rel="canonical" href="{{ '/' | absolute_url }}">
-
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="{{ '/' | absolute_url }}">
-  <meta property="og:title" content="{{ s.page_title | escape }}">
-  <meta property="og:description" content="{{ s.description | escape }}">
-  <meta property="og:image" content="{{ share_image }}">
-  <meta property="og:image:alt" content="{{ s.share_image_alt | escape }}">
-  <meta property="og:site_name" content="{{ s.site_name | escape }}">
-  <meta property="og:locale" content="en_US">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="{{ '/' | absolute_url }}">
-  <meta name="twitter:title" content="{{ s.page_title | escape }}">
-  <meta name="twitter:description" content="{{ s.description | escape }}">
-  <meta name="twitter:image" content="{{ share_image }}">
-  <meta name="twitter:image:alt" content="{{ s.share_image_alt | escape }}">
+{% include seo.html title=s.page_title description=s.description url="/" keywords=s.keywords %}
 
   <!-- Structured Data (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": "{{ '/' | absolute_url }}#organization",
     "name": {{ s.site_name | jsonify }},
     "description": {{ s.description | jsonify }},
     "url": "{{ site.url }}",
@@ -53,99 +32,35 @@
       "addressCountry": {{ s.country | jsonify }}
     },
     "areaServed": {{ s.area_served | jsonify }},
-    "serviceType": {{ site.data.services.items | map: "title" | jsonify }},
+    "serviceType": {{ services | map: "title" | jsonify }},
+    {%- if s.knows_about.size > 0 %}
+    "knowsAbout": {{ s.knows_about | jsonify }},
+    {%- endif %}
+    {%- if s.founder_name %}
+    "founder": {
+      "@type": "Person",
+      "name": {{ s.founder_name | jsonify }}{% if s.founder_title %},
+      "jobTitle": {{ s.founder_title | jsonify }}{% endif %}{% if s.founder_url %},
+      "url": {{ s.founder_url | jsonify }}{% endif %}{% if s.founder_linkedin_url %},
+      "sameAs": [{{ s.founder_linkedin_url | jsonify }}]{% endif %}
+    },
+    {%- endif %}
     "sameAs": [
       {{ s.linkedin_url | jsonify }}{% if s.substack_url %},
-      {{ s.substack_url | jsonify }}{% endif %}
+      {{ s.substack_url | jsonify }}{% endif %}{% if s.founder_url %},
+      {{ s.founder_url | jsonify }}{% endif %}{% if s.founder_linkedin_url %},
+      {{ s.founder_linkedin_url | jsonify }}{% endif %}
     ]
   }
   </script>
 
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="{{ s.favicon | relative_url }}">
-
-  <!-- Preconnect to external origins for faster loading -->
-  <link rel="preconnect" href="https://rsms.me" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-
-  <!-- Inter font (the stylesheet sets font-display: swap) -->
-  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
-
-  <!-- Tailwind CSS -->
-  <link rel="stylesheet" href="{{ '/dist/output.css' | relative_url }}">
-
-  <!-- TailwindPlus Elements (dialogs and the mobile menu) -->
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script>
+{% include head-assets.html %}
 </head>
 <body class="antialiased">
 
   <!-- Hero Section with Navigation -->
   <div class="bg-white">
-    <header class="absolute inset-x-0 top-0 z-50">
-      <nav aria-label="Global" class="flex items-center justify-between p-6 lg:px-8">
-        <div class="flex lg:flex-1">
-          <a href="#" class="-m-1.5 p-1.5">
-            <span class="sr-only">{{ s.site_name | escape }}</span>
-            <img src="{{ s.logo | relative_url }}" alt="" class="h-8 w-auto" width="133" height="32" fetchpriority="high" />
-          </a>
-        </div>
-        <div class="flex lg:hidden">
-          <button type="button" command="show-modal" commandfor="mobile-menu" class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700">
-            <span class="sr-only">Open main menu</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="size-6">
-              <path d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </button>
-        </div>
-        <div class="hidden lg:flex lg:flex-1 lg:justify-end lg:items-center lg:gap-x-6">
-          <a href="{{ s.linkedin_url }}" target="_blank" rel="noopener" class="text-sm/6 font-semibold text-gray-900 flex items-center gap-x-1">
-            {% include social-icon.html name="linkedin" class="size-4" %}
-            {{ home.linkedin_label | escape }}
-          </a>
-          {%- if s.substack_url %}
-          <a href="{{ s.substack_url }}" target="_blank" rel="noopener" class="text-sm/6 font-semibold text-gray-900 flex items-center gap-x-1">
-            {% include social-icon.html name="substack" class="size-4" %}
-            {{ home.substack_label | escape }}
-          </a>
-          {%- endif %}
-          <a href="#contact" class="rounded-md bg-red-500 px-3.5 py-2 text-sm font-semibold text-white shadow-xs hover:bg-red-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500">{{ home.nav_cta | escape }}</a>
-        </div>
-      </nav>
-      <el-dialog>
-        <dialog id="mobile-menu" class="backdrop:bg-transparent lg:hidden">
-          <div tabindex="0" class="fixed inset-0 focus:outline-none">
-            <el-dialog-panel class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
-              <div class="flex items-center justify-between">
-                <a href="#" class="-m-1.5 p-1.5">
-                  <span class="sr-only">{{ s.site_name | escape }}</span>
-                  <img src="{{ s.logo | relative_url }}" alt="" class="h-8 w-auto" width="133" height="32" />
-                </a>
-                <button type="button" command="close" commandfor="mobile-menu" class="-m-2.5 rounded-md p-2.5 text-gray-700">
-                  <span class="sr-only">Close menu</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" class="size-6">
-                    <path d="M6 18 18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </button>
-              </div>
-              <div class="mt-6 flow-root">
-                <div class="-my-6 divide-y divide-gray-500/10">
-                  <div class="space-y-2 py-6">
-                    <a href="{{ s.linkedin_url }}" target="_blank" rel="noopener" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">{{ home.linkedin_label | escape }}</a>
-                    {%- if s.substack_url %}
-                    <a href="{{ s.substack_url }}" target="_blank" rel="noopener" class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">{{ home.substack_label | escape }}</a>
-                    {%- endif %}
-                  </div>
-                  <div class="py-6">
-                    <a href="#contact" class="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-white bg-red-500 hover:bg-red-400 text-center">{{ home.nav_cta | escape }}</a>
-                  </div>
-                </div>
-              </div>
-            </el-dialog-panel>
-          </div>
-        </dialog>
-      </el-dialog>
-    </header>
+    {% include site-header.html %}
 
     <main>
     <div class="relative isolate px-6 pt-14 lg:px-8 overflow-hidden">
@@ -166,14 +81,14 @@
 
         <!-- Services Grid -->
         <div class="mt-16 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {%- for service in site.data.services.items %}
-          <div class="flex gap-x-4">
+          {%- for service in services %}
+          <a href="{{ service.url | relative_url }}" class="group flex gap-x-4 rounded-lg">
             {% include service-icon.html name=service.icon %}
             <div>
-              <h2 class="text-base font-semibold text-gray-900">{{ service.title | escape }}</h2>
-              <p class="mt-1 text-sm text-gray-600">{{ service.description | escape }}</p>
+              <h2 class="text-base font-semibold text-gray-900 group-hover:text-red-500">{{ service.title | escape }}</h2>
+              <p class="mt-1 text-sm text-gray-600">{{ service.summary | escape }}</p>
             </div>
-          </div>
+          </a>
           {%- endfor %}
         </div>
       </div>
@@ -208,7 +123,7 @@
             {%- for client in site.data.clients.items %}
             <li class="flex shrink-0 flex-col items-center gap-y-3" style="min-width: 140px;">
               <div class="flex h-12 w-28 items-center justify-center">
-                <img src="{{ client.logo | relative_url }}" alt="" class="max-h-12 max-w-28 object-contain" width="112" height="48" loading="lazy" />
+                <img src="{{ client.logo | relative_url }}" alt="{{ client.logo_alt | default: client.name | escape }}" class="max-h-12 max-w-28 object-contain" width="112" height="48" loading="lazy" />
               </div>
               <span class="text-sm font-medium text-gray-600">{{ client.name | escape }}</span>
             </li>
@@ -241,7 +156,7 @@
       {%- if featured %}
 
       <!-- Featured Case Study -->
-      <button type="button" command="show-modal" commandfor="case-study-{{ featured.slug }}" class="mt-16 grid grid-cols-1 gap-x-8 gap-y-8 lg:grid-cols-2 text-left group cursor-pointer rounded-2xl p-6 bg-white ring-1 ring-gray-900/5 transition-all duration-300 hover:bg-gray-50 hover:shadow-md">
+      <a href="{{ featured.url | relative_url }}" class="mt-16 grid grid-cols-1 gap-x-8 gap-y-8 lg:grid-cols-2 text-left group cursor-pointer rounded-2xl p-6 bg-white ring-1 ring-gray-900/5 transition-all duration-300 hover:bg-gray-50 hover:shadow-md">
         <div class="relative aspect-[16/9] sm:aspect-[2/1] lg:aspect-square lg:shrink-0">
           <img src="{{ featured.image | relative_url }}" alt="{{ featured.image_alt | escape }}" class="absolute inset-0 size-full rounded-2xl bg-gray-50 object-cover transition-transform duration-300 group-hover:scale-[1.02]" loading="lazy" />
           <div class="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10"></div>
@@ -254,14 +169,14 @@
             <span class="text-sm font-semibold text-red-500 group-hover:text-red-400">{{ home.case_studies.featured_link | escape }} <span aria-hidden="true">&rarr;</span></span>
           </div>
         </div>
-      </button>
+      </a>
       {%- endif %}
 
       <!-- Additional Case Studies Grid -->
       <div class="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {%- for cs in case_studies %}
         {%- if featured and cs.slug == featured.slug %}{% continue %}{% endif %}
-        <button type="button" command="show-modal" commandfor="case-study-{{ cs.slug }}" class="relative flex flex-col rounded-2xl bg-gray-50 p-6 text-left group cursor-pointer transition-all duration-300 hover:bg-gray-100 hover:shadow-md">
+        <a href="{{ cs.url | relative_url }}" class="relative flex flex-col rounded-2xl bg-gray-50 p-6 text-left group cursor-pointer transition-all duration-300 hover:bg-gray-100 hover:shadow-md">
           <div class="aspect-[16/9] w-full overflow-hidden rounded-xl bg-gray-100">
             <img src="{{ cs.image | relative_url }}" alt="{{ cs.image_alt | escape }}" class="size-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" />
           </div>
@@ -273,71 +188,11 @@
           <div class="mt-4">
             <span class="text-sm font-semibold text-red-500 group-hover:text-red-400">{{ home.case_studies.card_link | escape }} <span aria-hidden="true">&rarr;</span></span>
           </div>
-        </button>
+        </a>
         {%- endfor %}
       </div>
     </div>
   </div>
-
-  <!-- Case Study Slide-over Drawers -->
-  {%- for cs in case_studies %}
-  {%- if featured and cs.slug == featured.slug %}{% assign label = "Featured Project" %}{% else %}{% assign label = cs.category %}{% endif %}
-  <el-dialog>
-    <dialog id="case-study-{{ cs.slug }}" aria-labelledby="case-study-{{ cs.slug }}-title" class="backdrop:bg-gray-900/80">
-      <div tabindex="0" class="fixed inset-0 focus:outline-none">
-        <el-dialog-panel class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-lg sm:ring-1 sm:ring-gray-900/10">
-          <div class="flex items-center justify-between">
-            <span class="text-sm font-semibold text-red-500">{{ label | escape }}</span>
-            <button type="button" command="close" commandfor="case-study-{{ cs.slug }}" class="-m-2.5 rounded-md p-2.5 text-gray-700">
-              <span class="sr-only">Close</span>
-              <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-          <div class="mt-6">
-            <img src="{{ cs.image | relative_url }}" alt="{{ cs.image_alt | escape }}" class="w-full rounded-xl object-cover aspect-video" loading="lazy" />
-            <h2 id="case-study-{{ cs.slug }}-title" class="mt-6 text-2xl font-semibold text-gray-900">{{ cs.title | escape }}</h2>
-            <div class="mt-6 space-y-6 text-sm text-gray-600">
-              <div>
-                <h3 class="font-semibold text-gray-900">{{ home.case_studies.challenge_heading | escape }}</h3>
-                <p class="mt-2">{{ cs.challenge | escape }}</p>
-              </div>
-              <div>
-                <h3 class="font-semibold text-gray-900">{{ home.case_studies.solution_heading | escape }}</h3>
-                <p class="mt-2">{{ cs.solution_intro | escape }}</p>
-                {%- if cs.solution_points.size > 0 %}
-                <ul class="mt-2 list-disc list-inside space-y-1">
-                  {%- for point in cs.solution_points %}
-                  <li>{{ point | escape }}</li>
-                  {%- endfor %}
-                </ul>
-                {%- endif %}
-              </div>
-              {%- if cs.impact.size > 0 %}
-              <div>
-                <h3 class="font-semibold text-gray-900">{{ home.case_studies.impact_heading | escape }}</h3>
-                <ul class="mt-2 space-y-2">
-                  {%- for item in cs.impact %}
-                  <li><strong>{{ item.headline | escape }}</strong> {{ item.detail | escape }}</li>
-                  {%- endfor %}
-                </ul>
-              </div>
-              {%- endif %}
-              {%- if cs.cta_url and cs.cta_url != "" %}
-              <div class="pt-4">
-                <a href="{{ cs.cta_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-md bg-red-500 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-400 transition-colors">
-                  {{ cs.cta_label | default: "Learn more" | escape }}
-                </a>
-              </div>
-              {%- endif %}
-            </div>
-          </div>
-        </el-dialog-panel>
-      </div>
-    </dialog>
-  </el-dialog>
-  {%- endfor %}
 
   <!-- Platforms Section -->
   <div class="bg-gray-50 py-24 sm:py-32">
@@ -464,26 +319,7 @@
   </div>
   </main>
 
-  <!-- Footer -->
-  <footer class="bg-gray-900">
-    <div class="mx-auto max-w-7xl px-6 py-12 md:flex md:items-center md:justify-between lg:px-8">
-      <div class="flex justify-center gap-x-6 md:order-2">
-        <a href="{{ s.linkedin_url }}" target="_blank" rel="noopener" class="text-gray-400 hover:text-gray-300">
-          <span class="sr-only">{{ home.linkedin_label | escape }}</span>
-          {% include social-icon.html name="linkedin" class="size-6" %}
-        </a>
-        {%- if s.substack_url %}
-        <a href="{{ s.substack_url }}" target="_blank" rel="noopener" class="text-gray-400 hover:text-gray-300">
-          <span class="sr-only">{{ home.substack_label | escape }}</span>
-          {% include social-icon.html name="substack" class="size-6" %}
-        </a>
-        {%- endif %}
-      </div>
-      <p class="mt-8 text-center text-sm/6 text-gray-400 md:order-1 md:mt-0">
-        &copy; {{ site.time | date: "%Y" }} {{ s.site_name | escape }}. {{ s.footer_text | escape }}
-      </p>
-    </div>
-  </footer>
+  {% include site-footer.html %}
 
   <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
 </body>

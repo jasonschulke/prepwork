@@ -1,0 +1,119 @@
+---
+# One case study page, such as /work/kodif/. Its copy lives in _case_studies/*.md (edited in the CMS under Case studies).
+# Set noindex: true in a case study to keep it out of search results and the sitemap.
+---
+{%- assign s = site.data.settings -%}
+{%- assign home = site.data.home -%}
+{%- assign fallback_title = page.title | append: " | " | append: s.site_name -%}
+{%- assign seo_title = page.seo_title | default: fallback_title -%}
+{%- assign seo_description = page.seo_description | default: page.summary | strip_html | strip_newlines | truncate: 160 -%}
+{%- assign seo_image = page.share_image | default: page.image -%}
+{%- assign featured = site.case_studies | where_exp: "c", "c.published != false" | sort: "order" | where: "featured", true | first -%}
+{%- assign label = page.category -%}
+{%- if featured and featured.url == page.url -%}{%- assign label = home.case_studies.featured_label -%}{%- endif -%}
+{%- assign this_url = page.url -%}
+{%- assign related_services = site.services | sort: "order" | where_exp: "svc", "svc.content contains this_url" -%}
+<!DOCTYPE html>
+<html lang="en" class="bg-white">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% include seo.html title=seo_title description=seo_description url=page.url image=seo_image image_alt=page.image_alt type="article" noindex=page.noindex %}
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": {{ page.title | truncate: 110 | jsonify }},
+    "description": {{ seo_description | jsonify }},
+    "url": "{{ page.url | absolute_url }}",
+    "mainEntityOfPage": "{{ page.url | absolute_url }}",
+    {%- if seo_image %}
+    "image": ["{{ seo_image | absolute_url }}"],
+    {%- endif %}
+    {%- if page.date %}
+    "datePublished": "{{ page.date | date: '%Y-%m-%d' }}",
+    {%- endif %}
+    "author": {
+      "@type": "ProfessionalService",
+      "@id": "{{ '/' | absolute_url }}#organization",
+      "name": {{ s.site_name | jsonify }},
+      "url": "{{ '/' | absolute_url }}"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "@id": "{{ '/' | absolute_url }}#organization",
+      "name": {{ s.site_name | jsonify }},
+      "logo": { "@type": "ImageObject", "url": "{{ s.logo | absolute_url }}" }
+    }
+  }
+  </script>
+
+{% include head-assets.html %}
+</head>
+<body class="antialiased">
+
+  <div class="bg-white">
+    {% include site-header.html %}
+
+    <main>
+    <div class="relative isolate px-6 pt-14 lg:px-8 overflow-hidden">
+{% include page-gradient.html %}
+      <article class="mx-auto max-w-3xl py-24 sm:py-32">
+        <a href="{{ '/' | relative_url }}#work" class="text-sm font-semibold text-red-500 hover:text-red-400"><span aria-hidden="true">&larr;</span> {{ home.case_studies.heading | escape }}</a>
+        {%- if label and label != "" %}
+        <p class="mt-6 text-sm font-semibold text-red-500">{{ label | escape }}</p>
+        {%- endif %}
+        <h1 class="{% if label and label != "" %}mt-2{% else %}mt-6{% endif %} text-4xl font-semibold tracking-tight text-balance text-gray-900 sm:text-5xl">{{ page.title | escape }}</h1>
+        <p class="mt-6 text-lg/8 text-gray-600">{{ page.summary | escape }}</p>
+        {%- if page.image %}
+        <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | escape }}" class="mt-12 w-full rounded-2xl bg-gray-50 object-cover aspect-video ring-1 ring-gray-900/10" />
+        {%- endif %}
+        <div class="page-copy mt-12 text-base/7 text-gray-600">
+          <h2>{{ home.case_studies.challenge_heading | escape }}</h2>
+          <p>{{ page.challenge | escape }}</p>
+          <h2>{{ home.case_studies.solution_heading | escape }}</h2>
+          <p>{{ page.solution_intro | escape }}</p>
+          {%- if page.solution_points.size > 0 %}
+          <ul>
+            {%- for point in page.solution_points %}
+            <li>{{ point | escape }}</li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+          {%- if page.impact.size > 0 %}
+          <h2>{{ home.case_studies.impact_heading | escape }}</h2>
+          <ul>
+            {%- for item in page.impact %}
+            <li><strong>{{ item.headline | escape }}</strong> {{ item.detail | escape }}</li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+{{ content }}
+          {%- if related_services.size > 0 %}
+          <h2>Related services</h2>
+          <ul>
+            {%- for service in related_services %}
+            <li><a href="{{ service.url | relative_url }}">{{ service.title | escape }}</a></li>
+            {%- endfor %}
+          </ul>
+          {%- endif %}
+        </div>
+        {%- if page.cta_url and page.cta_url != "" %}
+        <div class="mt-10">
+          <a href="{{ page.cta_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-md bg-red-500 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-400 transition-colors">
+            {{ page.cta_label | default: "Learn more" | escape }}
+          </a>
+        </div>
+        {%- endif %}
+      </article>
+    </div>
+
+{% include page-cta.html %}
+    </main>
+  </div>
+
+  {% include site-footer.html %}
+</body>
+</html>
