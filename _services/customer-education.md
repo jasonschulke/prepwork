@@ -14,6 +14,8 @@ Companies whose customers never get the full value of the product. Onboarding de
 
 I built Airtable's new-hire onboarding and product training, then led customer education at Common Room as Senior Manager of Customer Education from 2023 to 2024.
 
+At Common Room I built the customer education function from the ground up. Moving customers toward self-service cut onboarding time by 50% and technical integration time by 60%. At Prep Work I built a full education setup for a complex SaaS product (LMS, documentation and certification) that cut support volume.
+
 ## What I do
 
 - Customer onboarding programs and learning paths for each type of user

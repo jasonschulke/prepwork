@@ -14,6 +14,16 @@ Support teams with a growing backlog, a help desk that grew without a plan, or l
 
 I was Manager of Support Operations at Airtable from 2018 to 2023. Running the operations side of a support team is the work I know best.
 
+## What I did at Airtable
+
+I built Airtable's support operations from launch through global scale, with internal teams and outside partners.
+
+- Built Airtable's first self-service, knowledge and content operations systems, reaching a 35:1 self-service rate, 52% instant resolution and a 30% drop in ticket volume
+- Set up specialization tracks and escalation paths so complex issues reached the right people with fewer handoffs
+- Led the evaluation and rollout of the core support tools (Zendesk and Salesforce), and owned routing, automation and dashboards
+- Built the support reporting used in executive reviews to plan staffing and product priorities
+- Brought in Knowledge-Centered Service (KCS) so help content stayed accurate and current
+
 ## What I do
 
 - Backlog triage to get your team current and keep it there
@@ -32,3 +42,10 @@ I was Manager of Support Operations at Airtable from 2018 to 2023. Running the o
 4. **Hand off.** Your team gets SOPs, training and dashboards to run it without me.
 
 Project management is part of every engagement. You get a schedule, regular updates, and one person responsible for getting it done.
+
+## Related reading
+
+- [What happens when customer demand outpaces capacity?](https://producteducation.substack.com/p/how-to-handle-a-rapid-increase-in)
+- [Building partnership with support](https://producteducation.substack.com/p/partnerships-part-1-support)
+- [Designing and managing effective help centers](https://producteducation.substack.com/p/building-and-managing-effective-help)
+- [Building a culture of shared knowledge](https://producteducation.substack.com/p/building-a-culture-of-shared-knowledge)
