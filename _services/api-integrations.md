@@ -37,4 +37,5 @@ Project management is part of every engagement, so you always know what's done, 
 
 ## Related work
 
+- [Airtable API Integration with an Enterprise Publishing System for AARP](/work/aarp-publishing-integration/)
 - [Zapier vs Make Cost Comparison Tool](/work/zapier-make/)
